@@ -47,12 +47,16 @@ IF "%~2"=="1" (
 
 :next
 :: Read and process the rest of the shader file
+SET "LINENUM=0"
 FOR /F "usebackq delims=" %%A IN ("%~1") DO (
-    IF NOT "%%A"=="" (
-        IF "%%A"=="}" (
-            echo     "%%A";
-        ) ELSE (
-            echo     "%%A"
+    SET /A LINENUM+=1
+    IF !LINENUM! GTR 1 (
+        IF NOT "%%A"=="" (
+            IF "%%A"=="}" (
+                echo     "%%A";
+            ) ELSE (
+                echo     "%%A"
+            )
         )
     )
 )
